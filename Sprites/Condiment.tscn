@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpwwesllwg4al"]
+
+[ext_resource type="Texture2D" uid="uid://cd7d5mfpud2ms" path="res://Assets/Sprites/Condiments.png" id="1_jl63t"]
+[ext_resource type="Script" uid="uid://bntse4vl34xgi" path="res://Scripts/Condiment.gd" id="1_xgoqu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jl63t"]
+size = Vector2(78, 91)
+
+[node name="Condiment" type="CharacterBody2D"]
+script = ExtResource("1_xgoqu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_jl63t")
+hframes = 4
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 3.5)
+shape = SubResource("RectangleShape2D_jl63t")

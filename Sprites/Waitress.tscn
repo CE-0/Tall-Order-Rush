@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjank0jc864uw"]
+
+[ext_resource type="Script" uid="uid://be21l5b7g3wlo" path="res://Scripts/Player.gd" id="1_mf6rm"]
+[ext_resource type="Texture2D" uid="uid://boretgxgb5se3" path="res://Assets/Sprites/Waitress-1.png.png" id="2_2f7ar"]
+[ext_resource type="PackedScene" uid="uid://vm6k2ecf0xdm" path="res://Sprites/Burger.tscn" id="2_3ff4w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f7ar"]
+size = Vector2(362.5, 195)
+
+[node name="Waitress" type="CharacterBody2D"]
+position = Vector2(-44, -22)
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_mf6rm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_2f7ar")
+
+[node name="Burger Plates" type="Node2D" parent="."]
+
+[node name="Burger" parent="Burger Plates" instance=ExtResource("2_3ff4w")]
+position = Vector2(-126, -110)
+
+[node name="Burger2" parent="Burger Plates" instance=ExtResource("2_3ff4w")]
+visible = false
+position = Vector2(125, -112)
+
+[node name="Burger3" parent="Burger Plates" instance=ExtResource("2_3ff4w")]
+visible = false
+position = Vector2(10, -204)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.24998, 87.5)
+shape = SubResource("RectangleShape2D_2f7ar")

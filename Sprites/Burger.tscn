@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://vm6k2ecf0xdm"]
+
+[ext_resource type="Script" uid="uid://sm6tj3nrt8ke" path="res://Scripts/Burger.gd" id="1_056ue"]
+[ext_resource type="Texture2D" uid="uid://ck5n2ohnxf03s" path="res://Assets/Sprites/Burger base.png" id="1_uqhx5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_056ue"]
+size = Vector2(96, 20)
+
+[node name="Burger" type="CharacterBody2D"]
+script = ExtResource("1_056ue")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_056ue")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_uqhx5")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, -60)
+
+[node name="Toppings" type="Node2D" parent="."]

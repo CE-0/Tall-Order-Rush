@@ -1,0 +1,159 @@
+[gd_scene load_steps=8 format=3 uid="uid://2eblvn4uguea"]
+
+[ext_resource type="Script" uid="uid://dy5bsimpjcso" path="res://Scripts/Game.gd" id="1_iukft"]
+[ext_resource type="PackedScene" uid="uid://bjank0jc864uw" path="res://Sprites/Waitress.tscn" id="2_kldst"]
+[ext_resource type="PackedScene" uid="uid://ewrbcl6uaq6c" path="res://Sprites/Table.tscn" id="3_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://cptvs1mj757y3" path="res://Sprites/Chef Gauge.tscn" id="4_7lihs"]
+[ext_resource type="FontFile" uid="uid://do1qwkym58cqg" path="res://Assets/Fonts/RetroByte.ttf" id="5_b2bpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2bpf"]
+size = Vector2(99.5261, 87.2685)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7lihs"]
+size = Vector2(1156, 94)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_iukft")
+
+[node name="Waitress" parent="." instance=ExtResource("2_kldst")]
+z_index = 1
+position = Vector2(-172, 85)
+
+[node name="Tables" type="Node2D" parent="."]
+
+[node name="Table" parent="Tables" instance=ExtResource("3_b2bpf")]
+position = Vector2(-373, 116)
+
+[node name="Table2" parent="Tables" instance=ExtResource("3_b2bpf")]
+position = Vector2(4, 102)
+
+[node name="Table3" parent="Tables" instance=ExtResource("3_b2bpf")]
+position = Vector2(335, 108)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+z_index = 100
+scale = Vector2(0.844, 1)
+
+[node name="Background - Sky" type="ColorRect" parent="Camera2D"]
+z_index = -4096
+offset_left = -680.0
+offset_top = -322.0
+offset_right = 682.0
+offset_bottom = 321.0
+color = Color(0.00393758, 0.512645, 0.84058, 1)
+
+[node name="Score Label" type="Label" parent="Camera2D"]
+z_index = 5
+offset_left = -642.18
+offset_top = -313.0
+offset_right = -591.18
+offset_bottom = -264.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 25
+text = "SCORE
+"
+
+[node name="Score" type="Label" parent="Camera2D"]
+z_index = 5
+offset_left = -636.256
+offset_top = -282.0
+offset_right = -596.256
+offset_bottom = -259.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 25
+text = "0"
+
+[node name="Black bar" type="ColorRect" parent="Camera2D"]
+offset_left = -682.0
+offset_top = -328.0
+offset_right = 215.0
+offset_bottom = -254.0
+scale = Vector2(1.52133, 1)
+color = Color(0, 0, 0, 1)
+
+[node name="Black bar2" type="ColorRect" parent="Camera2D"]
+offset_left = -682.464
+offset_top = 250.0
+offset_right = 214.536
+offset_bottom = 324.0
+scale = Vector2(1.52133, 1)
+color = Color(0, 0, 0, 1)
+
+[node name="Chef Gauge" parent="Camera2D" instance=ExtResource("4_7lihs")]
+position = Vector2(1.18483, 244)
+
+[node name="Instructions" type="Label" parent="Camera2D"]
+z_index = 5
+offset_left = 427.725
+offset_top = 263.0
+offset_right = 654.725
+offset_bottom = 364.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 25
+text = "A: SERVE 1, B: SERVE 2
+C: SERVE 3, D: DASH"
+
+[node name="Wall - Left" type="StaticBody2D" parent="Camera2D"]
+z_index = 1
+position = Vector2(-740.521, 0)
+scale = Vector2(1, 23.92)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/Wall - Left"]
+z_index = 1
+position = Vector2(9.47858, -3.64758)
+shape = SubResource("RectangleShape2D_b2bpf")
+
+[node name="Wall - Right" type="StaticBody2D" parent="Camera2D"]
+z_index = 1
+position = Vector2(725.119, 0)
+scale = Vector2(1, 17.28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/Wall - Right"]
+z_index = 1
+position = Vector2(9.47858, -6.53935)
+shape = SubResource("RectangleShape2D_b2bpf")
+
+[node name="Level" type="Label" parent="Camera2D"]
+z_index = 5
+offset_left = 562.796
+offset_top = -304.0
+offset_right = 642.796
+offset_bottom = -281.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 25
+text = "LEVEL 1"
+
+[node name="Level Up Notice" type="Label" parent="Camera2D"]
+offset_left = -73.4597
+offset_top = -307.0
+offset_right = -33.4597
+offset_bottom = -271.0
+theme_override_colors/font_color = Color(0.956811, 3.32102e-06, 1.54018e-06, 1)
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 40
+
+[node name="Condiment Spawner" type="Node2D" parent="Camera2D"]
+position = Vector2(0, -477)
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(2, 192)
+
+[node name="ColorRect" type="ColorRect" parent="Floor"]
+offset_left = -576.0
+offset_right = 575.0
+offset_bottom = 81.0
+color = Color(0.388235, 0.0862745, 0.0117647, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(-1, 44)
+shape = SubResource("RectangleShape2D_7lihs")
+
+[node name="Customer Spawner" type="Node2D" parent="."]
+position = Vector2(451, -505)
+
+[node name="Customer Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="body_entered" from="Floor" to="." method="_on_floor_body_entered"]
+[connection signal="timeout" from="Customer Timer" to="." method="cust_timer_timeout"]

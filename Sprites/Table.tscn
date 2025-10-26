@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://ewrbcl6uaq6c"]
+
+[ext_resource type="Script" uid="uid://idsqdefr760t" path="res://Scripts/Table.gd" id="1_ewu05"]
+[ext_resource type="Texture2D" uid="uid://dnw21l6cx8ics" path="res://Assets/Sprites/Table.png" id="2_06i17"]
+[ext_resource type="Script" uid="uid://bssxcidhhub26" path="res://Scripts/Seat.gd" id="3_6sowj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6sowj"]
+size = Vector2(398, 1507)
+
+[node name="Table" type="Area2D"]
+scale = Vector2(0.35, 0.35)
+script = ExtResource("1_ewu05")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_06i17")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+position = Vector2(1, -618.5)
+shape = SubResource("RectangleShape2D_6sowj")
+
+[node name="Seat 1" type="Node2D" parent="."]
+position = Vector2(-102.857, -188.571)
+script = ExtResource("3_6sowj")
+
+[node name="Seat 2" type="Node2D" parent="."]
+position = Vector2(105.714, -188.571)
+script = ExtResource("3_6sowj")
+index = 1

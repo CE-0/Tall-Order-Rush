@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ex3tm4dhiiip"]
+
+[ext_resource type="Texture2D" uid="uid://ctokixgx8pjcn" path="res://Assets/Sprites/Toppings.png" id="1_aaxwm"]
+[ext_resource type="Script" uid="uid://cxq4g44ou0k8h" path="res://Scripts/Topping.gd" id="2_n6x01"]
+
+[node name="Topping" type="Sprite2D"]
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("1_aaxwm")
+vframes = 9
+script = ExtResource("2_n6x01")

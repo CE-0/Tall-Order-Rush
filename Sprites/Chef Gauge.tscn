@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cptvs1mj757y3"]
+
+[ext_resource type="Script" uid="uid://cilfwua2imb6c" path="res://Scripts/Chef.gd" id="1_g4q38"]
+[ext_resource type="Texture2D" uid="uid://cojxbiw8vvsp5" path="res://Assets/Sprites/Chef.png" id="2_f7m4x"]
+[ext_resource type="Texture2D" uid="uid://xfeksf6y8ky3" path="res://Assets/Sprites/Pointer.png" id="3_2kdva"]
+
+[node name="Chef Gauge" type="Node2D"]
+scale = Vector2(0.42, 0.42)
+script = ExtResource("1_g4q38")
+
+[node name="Chef" type="Sprite2D" parent="."]
+position = Vector2(0, 119)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_f7m4x")
+hframes = 3
+vframes = 2
+
+[node name="Pointer" type="Sprite2D" parent="."]
+position = Vector2(-186, 136)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_2kdva")
+offset = Vector2(156, 0)

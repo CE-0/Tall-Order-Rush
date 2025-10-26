@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://osvmw5h5oo60"]
+
+[ext_resource type="Script" uid="uid://dwa1uhesswms4" path="res://Scripts/Customer.gd" id="1_aveid"]
+[ext_resource type="Texture2D" uid="uid://df3w1gaxx15xi" path="res://Assets/Sprites/Customer.png" id="2_n3ine"]
+
+[node name="Customer" type="StaticBody2D"]
+scale = Vector2(3, 3)
+script = ExtResource("1_aveid")
+min_capacity = 4
+score_multiplier = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_n3ine")
+hframes = 2
+vframes = 2
